@@ -24,6 +24,7 @@ export function Footer({ locale }: { locale: Locale }) {
           <h3 className="mb-3 font-semibold text-primary">{m.getInfo}</h3>
           <ul className="space-y-2 text-sm text-white/75">
             <li><Link href={`/${locale}/about`} className="hover:text-primary">{m.about}</Link></li>
+            <li><Link href={`/${locale}/categories`} className="hover:text-primary">{m.categoriesPage}</Link></li>
             <li><Link href={`/${locale}/faq`} className="hover:text-primary">{m.faq}</Link></li>
           </ul>
         </div>

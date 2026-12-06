@@ -54,7 +54,7 @@ function scoreProduct(product: Product, tokens: string[], locale: Locale) {
   if (!isAccessoryQuery(tokens) && product.category === "accessories") {
     score -= 40;
   }
-  if (product.category === "smartphones") score += 15;
+  if (product.category === "smartphones" || product.category === "tablets") score += 15;
   if (product.featured) score += 5;
   score += Math.min(storeCount(product), 8);
   return score;

@@ -12,6 +12,8 @@ const navCategoryIds = [
   "tvs",
   "refrigerators",
   "washers",
+  "kitchen",
+  "audio",
 ] as const;
 
 export function Header({
@@ -81,7 +83,13 @@ export function Header({
             <summary className="cursor-pointer list-none whitespace-nowrap hover:text-secondary">
               {m.departments} ▾
             </summary>
-            <div className="absolute start-0 z-20 mt-2 min-w-48 rounded-lg border border-line bg-white p-2 shadow-brand">
+            <div className="absolute start-0 z-20 mt-2 max-h-[70vh] min-w-64 overflow-auto rounded-lg border border-line bg-white p-2 shadow-brand">
+              <Link
+                href={`/${locale}/categories`}
+                className="mb-1 block rounded-md bg-primary-soft px-3 py-2 text-sm font-semibold text-secondary"
+              >
+                {m.categoriesPage}
+              </Link>
               {categories.map((category) => (
                 <Link
                   key={category.id}
@@ -94,6 +102,9 @@ export function Header({
             </div>
           </details>
 
+          <Link href={`/${locale}/products`} className="whitespace-nowrap hover:text-secondary">
+            {m.products}
+          </Link>
           <Link href={`/${locale}/stores`} className="whitespace-nowrap hover:text-secondary">
             {m.stores}
           </Link>

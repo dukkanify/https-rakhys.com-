@@ -4,15 +4,35 @@ export type CategoryId =
   | "smartphones"
   | "tablets"
   | "laptops"
+  | "desktops"
   | "tvs"
+  | "audio"
+  | "cameras"
+  | "gaming"
+  | "wearables"
   | "refrigerators"
   | "washers"
   | "kitchen"
+  | "vacuum"
+  | "ac"
+  | "heaters"
+  | "small-appliances"
+  | "networking"
+  | "storage"
+  | "printers"
   | "accessories";
 
 export interface LocalizedString {
   ar: string;
   en: string;
+}
+
+export interface Category {
+  id: CategoryId;
+  slug: string;
+  name: LocalizedString;
+  group: LocalizedString;
+  image: string;
 }
 
 export interface Store {

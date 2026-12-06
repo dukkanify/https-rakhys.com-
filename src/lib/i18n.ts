@@ -82,6 +82,13 @@ export const messages = {
     send: "إرسال",
     allProducts: "كل المنتجات",
     similar: "منتجات مشابهة",
+    categoriesPage: "كل الأقسام",
+    categoriesHint: "تصفح جميع أقسام الإلكترونيات والأجهزة المنزلية.",
+    productsInCategory: "منتج",
+    previous: "السابق",
+    next: "التالي",
+    page: "صفحة",
+    browseAll: "عرض الكل",
   },
   en: {
     siteName: "Rakhys",
@@ -146,6 +153,13 @@ export const messages = {
     send: "Send",
     allProducts: "All products",
     similar: "Similar products",
+    categoriesPage: "All categories",
+    categoriesHint: "Browse every electronics and home appliance department.",
+    productsInCategory: "products",
+    previous: "Previous",
+    next: "Next",
+    page: "Page",
+    browseAll: "View all",
   },
 } as const;
 
