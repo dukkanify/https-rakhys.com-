@@ -48,25 +48,38 @@ export default async function AboutPage({
 
   return (
     <SiteShell locale={locale}>
-      <div className="mx-auto max-w-3xl px-4 py-10">
-        <h1 className="mb-6 text-3xl font-semibold">{m.about}</h1>
-        <p className="mb-6 leading-8 text-muted">{content.intro}</p>
-        <h2 className="mb-3 text-xl font-semibold">
-          {locale === "ar" ? "هدفنا" : "Our goal"}
-        </h2>
-        <ul className="mb-8 list-disc space-y-2 ps-6 text-muted">
-          {content.goals.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
-        <h2 className="mb-3 text-xl font-semibold">
-          {locale === "ar" ? "الميزات" : "Features"}
-        </h2>
-        <ul className="list-disc space-y-2 ps-6 text-muted">
-          {content.features.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
+      <div className="section-shell max-w-3xl py-12">
+        <p className="section-kicker">{m.siteName}</p>
+        <h1 className="section-title mb-6">{m.about}</h1>
+        <p className="mb-8 leading-8 text-muted">{content.intro}</p>
+
+        <div className="surface-panel mb-6 p-6">
+          <h2 className="mb-4 text-xl font-semibold text-secondary">
+            {locale === "ar" ? "هدفنا" : "Our goal"}
+          </h2>
+          <ul className="space-y-3 text-muted">
+            {content.goals.map((item) => (
+              <li key={item} className="flex gap-3">
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="surface-panel p-6">
+          <h2 className="mb-4 text-xl font-semibold text-secondary">
+            {locale === "ar" ? "الميزات" : "Features"}
+          </h2>
+          <ul className="space-y-3 text-muted">
+            {content.features.map((item) => (
+              <li key={item} className="flex gap-3">
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </SiteShell>
   );

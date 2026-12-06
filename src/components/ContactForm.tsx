@@ -35,43 +35,46 @@ export function ContactForm({ locale }: { locale: Locale }) {
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-4 rounded-2xl border border-line bg-white p-6 shadow-card">
+    <form onSubmit={onSubmit} className="surface-panel space-y-4 p-6 md:p-7">
       <label className="block text-sm">
-        <span className="mb-1 block font-medium">{m.name}</span>
+        <span className="mb-1.5 block font-medium text-secondary">{m.name}</span>
         <input
           name="name"
           required
           minLength={2}
-          className="w-full rounded-lg border border-line-input px-3 py-2"
+          className="w-full rounded-xl border border-line-input bg-white px-3.5 py-2.5 outline-none transition focus:border-primary focus:ring-4 focus:ring-primary/15"
         />
       </label>
       <label className="block text-sm">
-        <span className="mb-1 block font-medium">{m.email}</span>
+        <span className="mb-1.5 block font-medium text-secondary">{m.email}</span>
         <input
           name="email"
           type="email"
           required
-          className="w-full rounded-lg border border-line-input px-3 py-2"
+          className="w-full rounded-xl border border-line-input bg-white px-3.5 py-2.5 outline-none transition focus:border-primary focus:ring-4 focus:ring-primary/15"
         />
       </label>
       <label className="block text-sm">
-        <span className="mb-1 block font-medium">{m.mobile}</span>
-        <input name="mobile" className="w-full rounded-lg border border-line-input px-3 py-2" />
+        <span className="mb-1.5 block font-medium text-secondary">{m.mobile}</span>
+        <input
+          name="mobile"
+          className="w-full rounded-xl border border-line-input bg-white px-3.5 py-2.5 outline-none transition focus:border-primary focus:ring-4 focus:ring-primary/15"
+        />
       </label>
       <label className="block text-sm">
-        <span className="mb-1 block font-medium">{m.message}</span>
+        <span className="mb-1.5 block font-medium text-secondary">{m.message}</span>
         <textarea
           name="message"
           required
           minLength={5}
           rows={5}
-          className="w-full rounded-lg border border-line-input px-3 py-2"
+          className="w-full rounded-xl border border-line-input bg-white px-3.5 py-2.5 outline-none transition focus:border-primary focus:ring-4 focus:ring-primary/15"
         />
       </label>
       <button
         type="submit"
         disabled={status === "loading"}
-        className="w-full rounded-lg bg-primary px-4 py-3 font-semibold text-secondary hover:bg-primary-hover disabled:opacity-60"
+        className="w-full rounded-xl bg-primary px-4 py-3.5 font-semibold text-secondary transition hover:bg-primary-hover hover:text-white disabled:opacity-60"
       >
         {status === "loading"
           ? locale === "ar"

@@ -53,6 +53,7 @@ export default async function ProductsPage({
   const from = results.length ? start + 1 : 0;
   const to = Math.min(start + PAGE_SIZE, results.length);
   const selectedCategory = category === "all" ? null : categories.find((item) => item.id === category);
+  const allCount = Object.values(categoryCounts).reduce((a, b) => a + b, 0);
 
   function href(next: Record<string, string | undefined>) {
     const params = new URLSearchParams();
@@ -74,10 +75,10 @@ export default async function ProductsPage({
 
   return (
     <SiteShell locale={locale} initialQuery={sp.q}>
-      <div className="mx-auto grid max-w-7xl gap-6 px-4 py-6 lg:grid-cols-[260px_1fr]">
-        <aside className="space-y-5 rounded-xl border border-line bg-white/80 p-4">
+      <div className="section-shell grid gap-6 py-8 lg:grid-cols-[280px_1fr]">
+        <aside className="surface-panel h-fit space-y-6 p-5">
           <div>
-            <p className="mb-2 text-sm font-semibold">{m.price}</p>
+            <p className="mb-3 text-sm font-semibold text-secondary">{m.price}</p>
             <form className="flex items-center gap-2" action={`/${locale}/products`}>
               {sp.q ? <input type="hidden" name="q" value={sp.q} /> : null}
               {category !== "all" ? (
@@ -87,48 +88,59 @@ export default async function ProductsPage({
                 name="min"
                 defaultValue={sp.min || ""}
                 placeholder="0"
-                className="w-full rounded border border-line-input px-2 py-2 text-sm"
+                className="w-full rounded-xl border border-line-input bg-white px-3 py-2.5 text-sm outline-none focus:border-primary"
               />
-              <span>-</span>
+              <span className="text-muted">-</span>
               <input
                 name="max"
                 defaultValue={sp.max || ""}
                 placeholder="9999"
-                className="w-full rounded border border-line-input px-2 py-2 text-sm"
+                className="w-full rounded-xl border border-line-input bg-white px-3 py-2.5 text-sm outline-none focus:border-primary"
               />
-              <button type="submit" className="rounded bg-primary px-3 py-2 text-sm font-semibold text-secondary">
+              <button
+                type="submit"
+                className="rounded-xl bg-primary px-3 py-2.5 text-sm font-semibold text-secondary transition hover:bg-primary-hover hover:text-white"
+              >
                 {m.apply}
               </button>
             </form>
           </div>
 
           <div>
-            <div className="mb-2 flex items-center justify-between">
-              <p className="text-sm font-semibold">{m.departments}</p>
-              <Link href={`/${locale}/categories`} className="text-xs text-primary hover:underline">
+            <div className="mb-3 flex items-center justify-between">
+              <p className="text-sm font-semibold text-secondary">{m.departments}</p>
+              <Link href={`/${locale}/categories`} className="text-xs font-medium text-primary-hover hover:underline">
                 {m.browseAll}
               </Link>
             </div>
             <div className="max-h-[70vh] space-y-1 overflow-auto pe-1">
               <Link
                 href={href({ category: undefined, page: undefined })}
-                className={`flex items-center justify-between rounded px-2 py-1.5 text-sm ${
-                  category === "all" ? "bg-primary-soft font-semibold" : "hover:bg-surface-soft"
+                className={`flex items-center justify-between rounded-xl px-3 py-2 text-sm transition ${
+                  category === "all"
+                    ? "bg-secondary font-semibold text-primary"
+                    : "hover:bg-primary-soft"
                 }`}
               >
                 <span>{m.allProducts}</span>
-                <span className="text-xs text-muted">{results.length && category === "all" ? results.length : Object.values(categoryCounts).reduce((a, b) => a + b, 0)}</span>
+                <span className={`text-xs ${category === "all" ? "text-primary/80" : "text-muted"}`}>
+                  {category === "all" ? results.length : allCount}
+                </span>
               </Link>
               {categories.map((item) => (
                 <Link
                   key={item.id}
                   href={href({ category: item.id, page: undefined })}
-                  className={`flex items-center justify-between rounded px-2 py-1.5 text-sm ${
-                    category === item.id ? "bg-primary-soft font-semibold" : "hover:bg-surface-soft"
+                  className={`flex items-center justify-between rounded-xl px-3 py-2 text-sm transition ${
+                    category === item.id
+                      ? "bg-secondary font-semibold text-primary"
+                      : "hover:bg-primary-soft"
                   }`}
                 >
                   <span>{item.name[locale]}</span>
-                  <span className="text-xs text-muted">{categoryCounts[item.id]}</span>
+                  <span className={`text-xs ${category === item.id ? "text-primary/80" : "text-muted"}`}>
+                    {categoryCounts[item.id]}
+                  </span>
                 </Link>
               ))}
             </div>
@@ -136,55 +148,66 @@ export default async function ProductsPage({
         </aside>
 
         <section>
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+          <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <h1 className="text-xl font-semibold">
+              <p className="section-kicker">{m.products}</p>
+              <h1 className="text-3xl font-semibold tracking-tight text-secondary">
                 {selectedCategory ? selectedCategory.name[locale] : m.products}
               </h1>
-              <p className="text-sm text-muted">{m.showing(from, to, results.length)}</p>
+              <p className="mt-2 text-sm text-muted">{m.showing(from, to, results.length)}</p>
             </div>
-            <div className="flex flex-wrap items-center gap-2 text-sm">
-              <span className="text-muted">{m.sortBy}</span>
-              <Link href={href({ sort: undefined, page: undefined })} className={sort === "relevance" ? "font-semibold" : ""}>
-                {m.mostRelevant}
-              </Link>
-              <span>·</span>
-              <Link href={href({ sort: "price", page: undefined })} className={sort === "price" ? "font-semibold" : ""}>
-                {m.lowestPrice}
-              </Link>
-              <span>·</span>
-              <Link href={href({ sort: "stores", page: undefined })} className={sort === "stores" ? "font-semibold" : ""}>
-                {m.mostStores}
-              </Link>
+            <div className="flex flex-wrap items-center gap-2 rounded-xl border border-line bg-white/80 p-1 text-sm">
+              <span className="px-2 text-muted">{m.sortBy}</span>
+              {(
+                [
+                  { key: "relevance", label: m.mostRelevant, value: undefined },
+                  { key: "price", label: m.lowestPrice, value: "price" },
+                  { key: "stores", label: m.mostStores, value: "stores" },
+                ] as const
+              ).map((item) => (
+                <Link
+                  key={item.key}
+                  href={href({ sort: item.value, page: undefined })}
+                  className={`rounded-lg px-3 py-1.5 transition ${
+                    sort === item.key
+                      ? "bg-secondary font-semibold text-primary"
+                      : "text-muted hover:text-secondary"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              ))}
             </div>
           </div>
 
-          <div className="mb-4 flex items-center justify-between rounded-lg bg-surface-soft px-3 py-2 text-sm text-muted">
+          <div className="mb-5 flex items-center justify-between rounded-xl border border-line/70 bg-white/70 px-4 py-3 text-sm text-muted">
             <span>
               {sp.q || category !== "all"
                 ? `${selectedCategory ? selectedCategory.name[locale] : ""} ${sp.q ? `· ${sp.q}` : ""}`.trim()
                 : m.noFilters}
             </span>
-            <Link href={`/${locale}/products`}>{m.clearFilters}</Link>
+            <Link href={`/${locale}/products`} className="font-medium text-secondary hover:text-primary-hover">
+              {m.clearFilters}
+            </Link>
           </div>
 
           {pageItems.length ? (
-            <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4">
+            <div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4">
               {pageItems.map((product) => (
                 <ProductCard key={product.id} product={product} locale={locale} />
               ))}
             </div>
           ) : (
-            <p className="rounded-xl border border-dashed border-line p-10 text-center text-muted">
+            <p className="rounded-2xl border border-dashed border-line bg-white/60 p-12 text-center text-muted">
               {m.noResults}
             </p>
           )}
 
           {totalPages > 1 ? (
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
               <Link
                 href={href({ page: currentPage > 2 ? String(currentPage - 1) : undefined })}
-                className={`rounded-md border px-4 py-2 text-sm ${
+                className={`rounded-xl border border-line bg-white px-5 py-2.5 text-sm transition ${
                   currentPage === 1 ? "pointer-events-none opacity-40" : "hover:border-primary"
                 }`}
               >
@@ -195,7 +218,7 @@ export default async function ProductsPage({
               </span>
               <Link
                 href={href({ page: String(Math.min(totalPages, currentPage + 1)) })}
-                className={`rounded-md border px-4 py-2 text-sm ${
+                className={`rounded-xl border border-line bg-white px-5 py-2.5 text-sm transition ${
                   currentPage === totalPages ? "pointer-events-none opacity-40" : "hover:border-primary"
                 }`}
               >

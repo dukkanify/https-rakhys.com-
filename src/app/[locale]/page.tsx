@@ -1,14 +1,25 @@
-import Link from "next/link";
 import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { HomeBanner } from "@/components/HomeBanner";
 import { ProductCard } from "@/components/ProductCard";
 import { SiteShell } from "@/components/SiteShell";
 import { categories } from "@/data/categories";
 import { categoryCounts, products } from "@/data/products";
-import { isLocale, getMessages } from "@/lib/i18n";
+import { getMessages, isLocale } from "@/lib/i18n";
 import { getBestOffers } from "@/lib/search";
 import type { CategoryId, Locale } from "@/types";
+
+const offerTabs = [
+  "smartphones",
+  "laptops",
+  "tvs",
+  "kitchen",
+  "audio",
+  "gaming",
+  "refrigerators",
+  "accessories",
+] as const;
 
 export default async function LocaleHomePage({
   params,
@@ -24,45 +35,51 @@ export default async function LocaleHomePage({
   const m = getMessages(locale);
 
   const selected =
-    query.category && categories.some((item) => item.id === query.category)
+    query.category && offerTabs.includes(query.category as (typeof offerTabs)[number])
       ? (query.category as CategoryId)
       : "smartphones";
 
   const offers = getBestOffers(selected);
+  const featuredCategories = categories.slice(0, 8);
 
   return (
     <SiteShell locale={locale}>
       <HomeBanner locale={locale} />
 
-      <section className="mx-auto max-w-7xl px-4 py-12">
-        <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+      <section className="section-shell py-14">
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="mb-1 text-sm font-semibold text-primary">{m.categoriesPage}</p>
-            <h2 className="text-2xl font-semibold text-secondary">{m.departments}</h2>
+            <p className="section-kicker">{m.categoriesPage}</p>
+            <h2 className="section-title">{m.departments}</h2>
           </div>
-          <Link href={`/${locale}/categories`} className="text-sm font-medium text-muted hover:text-secondary">
+          <Link
+            href={`/${locale}/categories`}
+            className="rounded-xl border border-line bg-white px-4 py-2 text-sm font-medium text-secondary transition hover:border-primary"
+          >
             {m.browseAll} · {categories.length}
           </Link>
         </div>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
-          {categories.map((category) => (
+
+        <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+          {featuredCategories.map((category, index) => (
             <Link
               key={category.id}
               href={`/${locale}/products?category=${category.id}`}
-              className="group overflow-hidden rounded-xl border border-line bg-white shadow-card transition hover:-translate-y-0.5 hover:border-primary"
+              className={`group relative overflow-hidden rounded-2xl border border-line/70 bg-secondary text-white shadow-card transition hover:-translate-y-1 hover:shadow-lift ${
+                index === 0 ? "md:col-span-2 md:row-span-2 min-h-[280px]" : "min-h-[160px]"
+              }`}
             >
-              <div className="relative aspect-[5/3] bg-surface-faint">
-                <Image
-                  src={category.image}
-                  alt={category.name[locale]}
-                  fill
-                  className="object-cover transition duration-500 group-hover:scale-105"
-                  sizes="200px"
-                />
-              </div>
-              <div className="p-3">
-                <p className="text-sm font-semibold text-secondary">{category.name[locale]}</p>
-                <p className="text-xs text-muted">
+              <Image
+                src={category.image}
+                alt={category.name[locale]}
+                fill
+                className="object-cover opacity-55 transition duration-700 group-hover:scale-105 group-hover:opacity-70"
+                sizes="(max-width:768px) 50vw, 25vw"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-secondary via-secondary/40 to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 p-4 md:p-5">
+                <p className="text-lg font-semibold md:text-xl">{category.name[locale]}</p>
+                <p className="mt-1 text-sm text-primary">
                   {categoryCounts[category.id]} {m.productsInCategory}
                 </p>
               </div>
@@ -71,28 +88,33 @@ export default async function LocaleHomePage({
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 pb-12">
-        <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+      <section className="section-shell pb-16">
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="mb-1 text-sm font-semibold text-primary">{m.siteName}</p>
-            <h2 className="text-2xl font-semibold text-secondary">{m.bestOffers}</h2>
+            <p className="section-kicker">{m.siteName}</p>
+            <h2 className="section-title">{m.bestOffers}</h2>
           </div>
-          <Link href={`/${locale}/products`} className="text-sm text-muted hover:text-secondary">
+          <Link
+            href={`/${locale}/products`}
+            className="rounded-xl border border-line bg-white px-4 py-2 text-sm font-medium text-secondary transition hover:border-primary"
+          >
             {m.allProducts} · {products.length}
           </Link>
         </div>
 
-        <div className="mb-6 flex flex-wrap gap-2">
-          {categories.map((category) => {
-            const active = selected === category.id;
+        <div className="mb-6 flex gap-2 overflow-x-auto pb-1">
+          {offerTabs.map((id) => {
+            const category = categories.find((item) => item.id === id);
+            if (!category) return null;
+            const active = selected === id;
             return (
               <Link
-                key={category.id}
-                href={`/${locale}?category=${category.id}`}
-                className={`rounded-md border px-3 py-1.5 text-sm transition ${
+                key={id}
+                href={`/${locale}?category=${id}`}
+                className={`whitespace-nowrap rounded-xl px-4 py-2 text-sm transition ${
                   active
-                    ? "border-secondary bg-secondary font-semibold text-primary"
-                    : "border-line bg-white text-muted hover:border-primary hover:text-secondary"
+                    ? "bg-secondary font-semibold text-primary"
+                    : "border border-line bg-white text-muted hover:border-primary hover:text-secondary"
                 }`}
               >
                 {category.name[locale]}
@@ -101,7 +123,7 @@ export default async function LocaleHomePage({
           })}
         </div>
 
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6">
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
           {offers.map((product) => (
             <ProductCard key={product.id} product={product} locale={locale} />
           ))}

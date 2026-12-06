@@ -16,9 +16,10 @@ export default async function ContactPage({
 
   return (
     <SiteShell locale={locale}>
-      <div className="mx-auto max-w-xl px-4 py-10">
-        <h1 className="mb-2 text-3xl font-semibold">{m.contact}</h1>
-        <p className="mb-2 text-lg">{m.contactTitle}</p>
+      <div className="section-shell max-w-xl py-12">
+        <p className="section-kicker">{m.siteName}</p>
+        <h1 className="section-title mb-2">{m.contact}</h1>
+        <p className="mb-2 text-lg text-secondary">{m.contactTitle}</p>
         <p className="mb-8 text-muted">{m.contactHint}</p>
         <ContactForm locale={locale} />
         <p className="mt-6 text-center text-sm text-muted" dir="ltr">

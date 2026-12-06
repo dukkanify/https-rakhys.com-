@@ -54,12 +54,18 @@ export default async function FaqPage({
 
   return (
     <SiteShell locale={locale}>
-      <div className="mx-auto max-w-3xl px-4 py-10">
-        <h1 className="mb-6 text-3xl font-semibold">{m.faq}</h1>
-        <div className="space-y-4">
+      <div className="section-shell max-w-3xl py-12">
+        <p className="section-kicker">{m.siteName}</p>
+        <h1 className="section-title mb-8">{m.faq}</h1>
+        <div className="space-y-3">
           {faqs[locale].map((item) => (
-            <details key={item.q} className="rounded-xl border border-line p-4">
-              <summary className="cursor-pointer font-semibold">{item.q}</summary>
+            <details
+              key={item.q}
+              className="group rounded-2xl border border-line/70 bg-white/80 p-5 shadow-card open:border-primary/30"
+            >
+              <summary className="cursor-pointer list-none font-semibold text-secondary">
+                {item.q}
+              </summary>
               <p className="mt-3 leading-7 text-muted">{item.a}</p>
             </details>
           ))}

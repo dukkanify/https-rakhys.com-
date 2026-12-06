@@ -15,13 +15,16 @@ export default async function TermsPage({
 
   return (
     <SiteShell locale={locale}>
-      <div className="mx-auto max-w-3xl px-4 py-10 leading-8 text-muted">
-        <h1 className="mb-6 text-3xl font-semibold text-ink">{m.terms}</h1>
-        <p>
-          {locale === "ar"
-            ? "باستخدام راخص فإنك توافق على أن المنصة أداة لمقارنة الأسعار وليست طرفًا في عملية البيع بينك وبين المتاجر."
-            : "By using Rakhys you agree that the platform is a price-comparison tool and is not a party to the purchase between you and the stores."}
-        </p>
+      <div className="section-shell max-w-3xl py-12 leading-8 text-muted">
+        <p className="section-kicker">{m.siteName}</p>
+        <h1 className="section-title mb-6">{m.terms}</h1>
+        <div className="surface-panel p-6 md:p-8">
+          <p>
+            {locale === "ar"
+              ? "باستخدام راخص فإنك توافق على أن المنصة أداة لمقارنة الأسعار وليست طرفًا في عملية البيع بينك وبين المتاجر."
+              : "By using Rakhys you agree that the platform is a price-comparison tool and is not a party to the purchase between you and the stores."}
+          </p>
+        </div>
       </div>
     </SiteShell>
   );

@@ -20,39 +20,41 @@ export default async function CategoriesPage({
 
   return (
     <SiteShell locale={locale}>
-      <div className="mx-auto max-w-7xl px-4 py-8">
-        <div className="mb-8 flex flex-wrap items-end justify-between gap-3">
+      <div className="section-shell py-10">
+        <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h1 className="text-3xl font-semibold text-secondary">{m.categoriesPage}</h1>
-            <p className="mt-2 text-muted">{m.categoriesHint}</p>
+            <p className="section-kicker">{m.siteName}</p>
+            <h1 className="section-title">{m.categoriesPage}</h1>
+            <p className="mt-3 max-w-2xl text-muted">{m.categoriesHint}</p>
           </div>
           <Link
             href={`/${locale}/products`}
-            className="rounded-md bg-primary px-4 py-2 text-sm font-semibold text-secondary"
+            className="rounded-xl bg-secondary px-4 py-2.5 text-sm font-semibold text-primary"
           >
             {m.allProducts} · {products.length}
           </Link>
         </div>
 
-        <div className="space-y-10">
+        <div className="space-y-12">
           {groups.map((group) => (
             <section key={group.group.en}>
-              <h2 className="mb-4 text-xl font-semibold text-secondary">{group.group[locale]}</h2>
-              <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
+              <h2 className="mb-5 text-xl font-semibold text-secondary">{group.group[locale]}</h2>
+              <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
                 {group.items.map((category) => (
                   <Link
                     key={category.id}
                     href={`/${locale}/products?category=${category.id}`}
-                    className="group overflow-hidden rounded-xl border border-line bg-white shadow-card transition hover:-translate-y-0.5 hover:border-primary hover:shadow-brand"
+                    className="group overflow-hidden rounded-2xl border border-line/70 bg-white shadow-card transition hover:-translate-y-1 hover:border-primary/40 hover:shadow-lift"
                   >
-                    <div className="relative aspect-[4/3] bg-surface-faint">
+                    <div className="relative aspect-[5/4] bg-surface-faint">
                       <Image
                         src={category.image}
                         alt={category.name[locale]}
                         fill
-                        className="object-cover transition duration-500 group-hover:scale-105"
+                        className="object-cover transition duration-700 group-hover:scale-105"
                         sizes="(max-width:768px) 50vw, 25vw"
                       />
+                      <div className="absolute inset-0 bg-gradient-to-t from-secondary/55 to-transparent" />
                     </div>
                     <div className="p-4">
                       <p className="font-semibold text-ink">{category.name[locale]}</p>

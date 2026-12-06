@@ -15,13 +15,16 @@ export default async function PrivacyPage({
 
   return (
     <SiteShell locale={locale}>
-      <div className="mx-auto max-w-3xl px-4 py-10 leading-8 text-muted">
-        <h1 className="mb-6 text-3xl font-semibold text-ink">{m.privacy}</h1>
-        <p>
-          {locale === "ar"
-            ? "نحترم خصوصيتك. نستخدم البيانات اللازمة لتشغيل خدمة مقارنة الأسعار وتحسين التجربة، ولا نبيع بياناتك الشخصية."
-            : "We respect your privacy. We use the data needed to run price comparison and improve the experience, and we do not sell your personal data."}
-        </p>
+      <div className="section-shell max-w-3xl py-12 leading-8 text-muted">
+        <p className="section-kicker">{m.siteName}</p>
+        <h1 className="section-title mb-6">{m.privacy}</h1>
+        <div className="surface-panel p-6 md:p-8">
+          <p>
+            {locale === "ar"
+              ? "نحترم خصوصيتك. نستخدم البيانات اللازمة لتشغيل خدمة مقارنة الأسعار وتحسين التجربة، ولا نبيع بياناتك الشخصية."
+              : "We respect your privacy. We use the data needed to run price comparison and improve the experience, and we do not sell your personal data."}
+          </p>
+        </div>
       </div>
     </SiteShell>
   );

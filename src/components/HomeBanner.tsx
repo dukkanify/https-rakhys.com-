@@ -7,58 +7,56 @@ export function HomeBanner({ locale }: { locale: Locale }) {
   const m = getMessages(locale);
   const headline =
     locale === "ar"
-      ? "قارن أسعار الإلكترونيات من أشهر المتاجر في مكان واحد"
-      : "Compare electronics prices across top stores in one place";
+      ? "قارن. وفّر. اشترِ بذكاء."
+      : "Compare. Save. Buy smarter.";
   const support =
     locale === "ar"
-      ? "تتبع العروض الحقيقية ووفّر في كل عملية شراء."
-      : "Track real deals and save on every purchase.";
-  const cta = locale === "ar" ? "ابدأ المقارنة" : "Start comparing";
-  const secondary = locale === "ar" ? "تصفح المتاجر" : "Browse stores";
+      ? "أسعار الإلكترونيات من أشهر المتاجر السعودية في شاشة واحدة."
+      : "Electronics prices from top Saudi stores, in one screen.";
+  const cta = locale === "ar" ? "استكشف العروض" : "Explore deals";
+  const secondary = locale === "ar" ? "كل الأقسام" : "All categories";
 
   return (
-    <section className="relative isolate min-h-[78vh] overflow-hidden border-b border-secondary/10">
-      <div className="absolute inset-0 bg-gradient-to-br from-[#12310c] via-[#1a4a12] to-[#2ade00]" />
-      <div className="absolute inset-0 opacity-40">
+    <section className="relative isolate min-h-[86vh] overflow-hidden">
+      <div className="absolute inset-0">
         <Image
           src="/products/phone.jpg"
           alt=""
           fill
           priority
-          className="animate-drift object-cover"
+          className="animate-pan object-cover"
           sizes="100vw"
         />
       </div>
-      <div className="absolute inset-0 bg-gradient-to-l from-[#061208]/95 via-[#0c1f0a]/88 to-[#12310c]/55" />
-      <div className="absolute -start-16 top-20 h-64 w-64 rounded-full bg-primary/20 blur-3xl" />
-      <div className="absolute bottom-0 end-0 h-72 w-72 rounded-full bg-primary/15 blur-3xl" />
+      <div className="absolute inset-0 bg-[linear-gradient(105deg,rgba(8,24,6,0.96)_0%,rgba(15,42,11,0.82)_48%,rgba(42,222,0,0.28)_100%)]" />
+      <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[var(--background)] to-transparent" />
 
-      <div className="relative mx-auto flex min-h-[78vh] max-w-7xl flex-col justify-center px-4 py-16 md:py-20">
-        <div className="animate-rise mb-5 inline-flex max-w-full flex-col">
-          <p className="text-5xl font-bold tracking-tight text-white md:text-7xl">
+      <div className="section-shell relative flex min-h-[86vh] flex-col justify-end pb-16 pt-28 md:justify-center md:pb-24 md:pt-20">
+        <div className="max-w-3xl">
+          <p className="animate-rise section-kicker text-primary">{m.tagline}</p>
+          <p className="animate-rise mt-3 text-6xl font-bold leading-none tracking-tight text-white md:text-8xl">
             {m.siteName}
           </p>
-          <span className="mt-3 h-1.5 w-24 rounded-full bg-primary" />
-        </div>
-        <h1 className="animate-rise-delay max-w-3xl text-2xl font-semibold leading-relaxed text-white md:text-4xl">
-          {headline}
-        </h1>
-        <p className="animate-rise-delay-2 mt-4 max-w-xl text-base text-white/85 md:text-lg">
-          {support}
-        </p>
-        <div className="animate-rise-delay-2 mt-8 flex flex-wrap gap-3">
-          <Link
-            href={`/${locale}/products`}
-            className="animate-pulse-soft rounded-md bg-primary px-6 py-3 text-sm font-semibold text-secondary transition hover:bg-white"
-          >
-            {cta}
-          </Link>
-          <Link
-            href={`/${locale}/stores`}
-            className="rounded-md border border-white/35 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
-          >
-            {secondary}
-          </Link>
+          <h1 className="animate-rise-delay mt-6 max-w-2xl text-3xl font-semibold leading-snug text-white md:text-5xl">
+            {headline}
+          </h1>
+          <p className="animate-rise-delay-2 mt-5 max-w-xl text-base text-white/80 md:text-lg">
+            {support}
+          </p>
+          <div className="animate-rise-delay-2 mt-9 flex flex-wrap gap-3">
+            <Link
+              href={`/${locale}/products`}
+              className="rounded-xl bg-primary px-7 py-3.5 text-sm font-semibold text-secondary transition hover:-translate-y-0.5 hover:bg-white hover:shadow-lift"
+            >
+              {cta}
+            </Link>
+            <Link
+              href={`/${locale}/categories`}
+              className="rounded-xl border border-white/30 bg-white/5 px-7 py-3.5 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/15"
+            >
+              {secondary}
+            </Link>
+          </div>
         </div>
       </div>
     </section>
