@@ -27,24 +27,24 @@ export function RashedChat({ locale }: { locale: Locale }) {
   return (
     <div className="pointer-events-none fixed bottom-4 start-4 z-50 flex items-end gap-2">
       {open ? (
-        <div className="pointer-events-auto relative mb-1 max-w-[220px] rounded-2xl bg-primary px-4 py-3 text-sm text-white shadow-lg">
+        <div className="pointer-events-auto relative mb-1 max-w-[220px] rounded-2xl bg-secondary px-4 py-3 text-sm text-primary shadow-brand">
           <button
             type="button"
             aria-label="Close"
             onClick={() => setOpen(false)}
-            className="absolute end-2 top-1 text-white/80"
+            className="absolute end-2 top-1 text-primary/70"
           >
             ×
           </button>
           <p className="font-semibold">{m.rashed}</p>
-          <p>{m.rashedHello}</p>
+          <p className="text-white/90">{m.rashedHello}</p>
         </div>
       ) : null}
 
       <button
         type="button"
         onClick={() => setOpen((value) => !value)}
-        className="pointer-events-auto flex h-14 w-14 items-center justify-center overflow-hidden rounded-full border-2 border-white bg-[#d7f7c8] shadow-lg"
+        className="pointer-events-auto flex h-14 w-14 items-center justify-center overflow-hidden rounded-full border-2 border-primary bg-primary-soft shadow-brand"
         aria-label={m.rashed}
       >
         <RashedAvatar />

@@ -22,20 +22,20 @@ export function ProductCard({
   return (
     <Link
       href={`/${locale}/products/${product.slug}`}
-      className="group relative flex w-full flex-col overflow-hidden rounded-lg border border-line bg-white p-2 shadow-card transition hover:-translate-y-0.5 hover:shadow-md"
+      className="group relative flex w-full flex-col overflow-hidden rounded-xl border border-line bg-white p-2.5 shadow-card transition duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-brand"
     >
       {discount > 0 ? (
-        <span className="absolute start-2 top-2 z-10 rounded bg-primary px-1.5 py-0.5 text-xs font-semibold text-white">
+        <span className="absolute start-2.5 top-2.5 z-10 rounded-md bg-secondary px-1.5 py-0.5 text-xs font-semibold text-primary">
           {discount}%
         </span>
       ) : null}
 
-      <div className="relative mb-2 aspect-square overflow-hidden rounded-md bg-surface-faint">
+      <div className="relative mb-3 aspect-square overflow-hidden rounded-lg bg-surface-faint">
         <Image
           src={product.image}
           alt={t(product.name, locale)}
           fill
-          className="object-cover transition duration-300 group-hover:scale-105"
+          className="object-cover transition duration-500 group-hover:scale-105"
           sizes="(max-width:768px) 50vw, 200px"
         />
       </div>
@@ -46,12 +46,12 @@ export function ProductCard({
             <StoreAvatar key={storeId} storeId={storeId} />
           ))}
         </div>
-        <span className="rounded-full bg-surface-soft px-2 py-0.5 text-[11px] text-muted-soft">
+        <span className="rounded-md bg-surface-soft px-2 py-0.5 text-[11px] text-muted">
           {m.fromStores(count)}
         </span>
       </div>
 
-      <h3 className="mb-2 line-clamp-2 min-h-[2.5rem] text-sm font-normal text-ink">
+      <h3 className="mb-2 line-clamp-2 min-h-[2.5rem] text-sm font-medium text-ink">
         {t(product.name, locale)}
       </h3>
 
@@ -66,8 +66,8 @@ export function ProductCard({
         </div>
       ) : null}
 
-      <div className="mt-2 flex items-center gap-2 text-xs text-muted">
-        <span className="inline-flex h-4 w-4 items-center justify-center rounded border border-line" />
+      <div className="mt-3 flex items-center gap-2 text-xs text-muted">
+        <span className="inline-flex h-4 w-4 items-center justify-center rounded border border-line group-hover:border-primary" />
         {m.compare}
       </div>
     </Link>

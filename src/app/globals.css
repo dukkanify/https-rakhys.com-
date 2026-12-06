@@ -4,11 +4,13 @@
 
 :root {
   --color-primary: #2ade00;
-  --color-primary-hover: #1d9b00;
-  --color-secondary: #1a3d0f;
-  --color-body-font: #0d0d0d;
-  --background: #ffffff;
-  --foreground: #0d0d0d;
+  --color-primary-hover: #19a800;
+  --color-secondary: #12310c;
+  --color-body-font: #10160f;
+  --background: #f7fbf4;
+  --foreground: #10160f;
+  --brand-mist: #e8f8df;
+  --brand-deep: #0c1f0a;
 }
 
 * {
@@ -21,7 +23,11 @@ html {
 
 body {
   color: var(--foreground);
-  background: var(--background);
+  background:
+    radial-gradient(circle at 12% -10%, rgba(42, 222, 0, 0.16), transparent 42%),
+    radial-gradient(circle at 88% 8%, rgba(18, 49, 12, 0.08), transparent 36%),
+    linear-gradient(180deg, #f4faef 0%, #ffffff 38%, #f7fbf4 100%);
+  background-attachment: fixed;
   font-family: var(--font-readex), sans-serif;
   font-weight: 400;
 }
@@ -33,4 +39,65 @@ a {
 
 summary::-webkit-details-marker {
   display: none;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-1.5%, 1.5%, 0) scale(1.03);
+  }
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(42, 222, 0, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 12px rgba(42, 222, 0, 0);
+  }
+}
+
+.animate-rise {
+  animation: rise-in 0.7s ease-out both;
+}
+
+.animate-rise-delay {
+  animation: rise-in 0.8s ease-out 0.12s both;
+}
+
+.animate-rise-delay-2 {
+  animation: rise-in 0.85s ease-out 0.22s both;
+}
+
+.animate-drift {
+  animation: drift 14s ease-in-out infinite;
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 2.8s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise,
+  .animate-rise-delay,
+  .animate-rise-delay-2,
+  .animate-drift,
+  .animate-pulse-soft {
+    animation: none;
+  }
 }

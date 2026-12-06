@@ -29,14 +29,14 @@ export function SearchBar({
       action={`/${locale}/products`}
       method="get"
       onSubmit={onSubmit}
-      className="flex w-full max-w-3xl overflow-hidden rounded-[4px] border border-line-input bg-white"
+      className="flex w-full max-w-3xl overflow-hidden rounded-md border border-line-input bg-white shadow-card focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20"
     >
       <button
         type="submit"
-        className="flex h-[46px] w-[47px] shrink-0 items-center justify-center bg-primary text-white transition hover:bg-primary-hover"
+        className="flex h-[46px] w-[48px] shrink-0 items-center justify-center bg-primary text-secondary transition hover:bg-primary-hover hover:text-white"
         aria-label={m.searchPlaceholder}
       >
-        <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2">
+        <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.2">
           <circle cx="11" cy="11" r="7" />
           <path d="m20 20-3.5-3.5" />
         </svg>

@@ -41,10 +41,13 @@ export default async function LocaleHomePage({
     <SiteShell locale={locale}>
       <HomeBanner locale={locale} />
 
-      <section className="mx-auto max-w-7xl px-4 py-8">
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-xl font-semibold">{m.bestOffers}</h2>
-          <Link href={`/${locale}/products`} className="text-sm text-muted hover:text-ink">
+      <section className="mx-auto max-w-7xl px-4 py-12">
+        <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p className="mb-1 text-sm font-semibold text-primary">{m.siteName}</p>
+            <h2 className="text-2xl font-semibold text-secondary">{m.bestOffers}</h2>
+          </div>
+          <Link href={`/${locale}/products`} className="text-sm text-muted hover:text-secondary">
             {m.allProducts}
           </Link>
         </div>
@@ -58,10 +61,10 @@ export default async function LocaleHomePage({
               <Link
                 key={id}
                 href={`/${locale}?category=${id}`}
-                className={`rounded-full border px-4 py-2 text-sm transition ${
+                className={`rounded-md border px-4 py-2 text-sm transition ${
                   active
-                    ? "border-primary bg-primary-soft font-semibold text-secondary"
-                    : "border-line text-muted hover:border-primary hover:text-ink"
+                    ? "border-secondary bg-secondary font-semibold text-primary"
+                    : "border-line bg-white text-muted hover:border-primary hover:text-secondary"
                 }`}
               >
                 {category.name[locale]}
@@ -77,16 +80,19 @@ export default async function LocaleHomePage({
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 pb-8">
-        <h2 className="mb-4 text-xl font-semibold">{m.stores}</h2>
+      <section className="mx-auto max-w-7xl px-4 pb-12">
+        <div className="mb-5">
+          <p className="mb-1 text-sm font-semibold text-primary">{m.siteName}</p>
+          <h2 className="text-2xl font-semibold text-secondary">{m.stores}</h2>
+        </div>
         <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
           {categories.slice(0, 4).map((category) => (
             <Link
               key={category.id}
               href={`/${locale}/products?category=${category.id}`}
-              className="rounded-xl border border-line bg-surface-faint px-4 py-6 text-center transition hover:border-primary hover:bg-primary-soft"
+              className="rounded-xl border border-line bg-white/80 px-4 py-8 text-center transition hover:-translate-y-0.5 hover:border-primary hover:shadow-brand"
             >
-              <p className="font-semibold">{category.name[locale]}</p>
+              <p className="font-semibold text-secondary">{category.name[locale]}</p>
             </Link>
           ))}
         </div>
