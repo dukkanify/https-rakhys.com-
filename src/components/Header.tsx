@@ -24,7 +24,7 @@ export function Header({
   const otherLocale = locale === "ar" ? "en" : "ar";
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/40 bg-[#f7faf5]/80 backdrop-blur-xl">
+    <header className="sticky top-0 z-40 border-b border-line/70 bg-[#f7faf5]/95 backdrop-blur-xl">
       <div className="section-shell flex flex-col gap-3 py-3">
         <div className="flex flex-wrap items-center gap-3">
           <Link href={`/${locale}`} className="group shrink-0">

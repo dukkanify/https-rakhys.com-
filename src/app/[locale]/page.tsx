@@ -61,13 +61,11 @@ export default async function LocaleHomePage({
         </div>
 
         <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
-          {featuredCategories.map((category, index) => (
+          {featuredCategories.map((category) => (
             <Link
               key={category.id}
               href={`/${locale}/products?category=${category.id}`}
-              className={`group relative overflow-hidden rounded-2xl border border-line/70 bg-secondary text-white shadow-card transition hover:-translate-y-1 hover:shadow-lift ${
-                index === 0 ? "md:col-span-2 md:row-span-2 min-h-[280px]" : "min-h-[160px]"
-              }`}
+              className="group relative min-h-[180px] overflow-hidden rounded-2xl border border-line/70 bg-secondary text-white shadow-card transition hover:-translate-y-1 hover:shadow-lift md:min-h-[200px]"
             >
               <Image
                 src={category.image}

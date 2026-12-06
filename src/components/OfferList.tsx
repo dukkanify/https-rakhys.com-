@@ -72,7 +72,9 @@ export function OfferList({
                   {m.bestPrice}
                 </span>
               ) : discount > 0 ? (
-                <span className="text-xs text-muted-soft">-{discount}%</span>
+                <span dir="ltr" className="text-xs text-muted-soft">
+                  -{discount}%
+                </span>
               ) : null}
               <Price value={offer.price} locale={locale} size="lg" />
               {offer.originalPrice ? (
