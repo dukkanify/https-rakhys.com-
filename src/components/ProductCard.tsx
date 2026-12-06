@@ -34,11 +34,8 @@ export function ProductCard({
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent opacity-80" />
         {discount > 0 ? (
-          <span
-            dir="ltr"
-            className="absolute start-3 top-3 rounded-lg bg-primary px-2 py-1 text-xs font-bold text-secondary"
-          >
-            -{discount}%
+          <span className="absolute start-3 top-3 rounded-lg bg-primary px-2 py-1 text-xs font-bold text-secondary">
+            {`\u200E-${discount}%`}
           </span>
         ) : null}
         <span className="absolute bottom-3 start-3 inline-flex items-center gap-1.5 rounded-lg bg-white/90 px-2 py-1 text-[11px] font-medium text-secondary backdrop-blur">

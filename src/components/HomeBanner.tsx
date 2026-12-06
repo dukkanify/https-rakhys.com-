@@ -33,7 +33,7 @@ export function HomeBanner({ locale }: { locale: Locale }) {
 
       <div className="section-shell relative flex min-h-[86vh] flex-col justify-end pb-16 pt-28 md:justify-center md:pb-24 md:pt-20">
         <div className="max-w-3xl">
-          <p className="animate-rise mb-2 inline-flex rounded-lg bg-secondary/55 px-3 py-1.5 text-xs font-semibold tracking-[0.14em] text-primary backdrop-blur-sm">
+          <p className="animate-rise mb-2 inline-flex rounded-lg bg-secondary/80 px-3 py-1.5 text-xs font-semibold tracking-[0.14em] text-primary shadow-card backdrop-blur-md">
             {m.tagline}
           </p>
           <p className="animate-rise mt-3 text-6xl font-bold leading-none tracking-tight text-white md:text-8xl">
